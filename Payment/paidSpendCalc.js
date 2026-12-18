@@ -2,6 +2,7 @@ const express = require("express");
 const Router = express.Router();
 const Payment = require("../Models/Payment"); // Your Payment model
 const paidSpendCalculator = require("../Middleware/paidSpendCalculator");
+const logger = require("../config/logger");
 
 Router.post("/", async (req, res) => {
   try {
@@ -37,7 +38,7 @@ Router.post("/", async (req, res) => {
       expenseSummary,
     });
   } catch (err) {
-    console.error("Error in spend summary route:", err);
+    logger.error("Error in POST /payment/paidspend", { req, error: err });
     res.status(500).json({ message: "Internal Server Error" });
   }
 });

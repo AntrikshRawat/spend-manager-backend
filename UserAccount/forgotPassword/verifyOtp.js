@@ -2,6 +2,7 @@ const express = require("express");
 const User = require("../../Models/User");
 const crypto = require("crypto");
 const jwt = require("jsonwebtoken");
+const logger = require("../../config/logger");
 
 const Router = express.Router();
 
@@ -81,7 +82,7 @@ Router.post("/", async (req, res) => {
     });
 
   } catch (error) {
-    console.error("Error in verification process:", error);
+    logger.error("Error in POST /userAccount/forgotpassword/verifyOtp", { req, error });
     return res.status(500).json({
       success: false,
       message: "Internal Server Error"

@@ -12,6 +12,7 @@ const verifyUser = require('./Middleware/verifyUser');
 const Notification = require('./Models/Notification');
 const userAccount = require("./UserAccount");
 const webpush = require("web-push");
+const logger = require("./config/logger");
 
 const app = express();
 const server = http.createServer(app);
@@ -35,7 +36,7 @@ connectToDB().then(() => {
   });
   socket.init(server);
 }).catch((err) => {
-  console.error('❌ MongoDB connection failed:', err);
+  logger.error("MongoDB connection failed", { error: err });
   process.exit(1);
 });
 
@@ -56,6 +57,7 @@ app.get("/notifications",verifyUser,async(req,res)=>{
     const allNotifications = await Notification.find({ to: uId }).sort({ timestamp: -1 });
     res.json(allNotifications);
   }catch(err) {
+    logger.error("Error in GET /notifications", { req, error: err });
     res.status(505).json({message:"Internal Server Error!"});
   }
 })

@@ -8,6 +8,7 @@ const express = require("express");
 const Router = express.Router();
 const Account = require("../Models/Account");
 const Payment = require("../Models/Payment");
+const logger = require("../config/logger");
 
 Router.post("/", async (req, res) => {
   try {
@@ -41,7 +42,7 @@ Router.post("/", async (req, res) => {
 
     return res.json(accountDetails);
   } catch (e) {
-    console.error("Error in /account/details:", e);
+    logger.error("Error in POST /account/details", { req, error: e });
     res.status(500).json({ message: "Internal Application Error" });
   }
 });

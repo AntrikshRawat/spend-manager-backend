@@ -4,6 +4,7 @@ const { inrAccount } = require("../Middleware/updateaccount");
 const { validationResult, body } = require("express-validator");
 const createNotification = require("../Middleware/createNotification");
 const Account = require("../Models/Account");
+const logger = require("../config/logger");
 
 const Router = express.Router();
 
@@ -92,7 +93,7 @@ Router.post(
         .status(201)
         .json({ message: "Transaction added successfully!" });
     } catch (e) {
-      console.error("Error in /payment/add:", e);
+      logger.error("Error in POST /payment/add", { req, error: e });
       res.status(500).json({ message: "Internal Server Error" });
     }
   }

@@ -1,5 +1,6 @@
 const secret = process.env.JWT_SECRET;
 const jwt = require("jsonwebtoken");
+const logger = require("../config/logger");
 
 const getHeaderToken = (req) => {
   const authHeader = req.headers["authorization"];
@@ -24,6 +25,7 @@ const verifyUser = async (req, res, next) => {
   try {
     user = await jwt.verify(token, secret);
   } catch (e) {
+    logger.error("Token verification failed in verifyUser", { req, error: e });
     return res.status(401).json({ message: "Malformed token." });
   }
   if (!user) {

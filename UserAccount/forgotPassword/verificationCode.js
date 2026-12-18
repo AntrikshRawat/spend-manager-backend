@@ -2,6 +2,7 @@ const express = require("express");
 const User = require("../../Models/User");
 const crypto = require("crypto");
 const sendMail = require("../../Middleware/sendGmail");
+const logger = require("../../config/logger");
 
 const Router = express.Router();
 const generateVerificationCode = () => {
@@ -46,8 +47,11 @@ Router.post("/", async (req, res) => {
     
     try {
       await user.save();
-    } catch (emailError) {
-      console.error("Email sending failed:", emailError);
+    } catch (saveError) {
+      logger.error(
+        "Failed to save verification code in POST /userAccount/forgotpassword/verificationcode",
+        { req, error: saveError },
+      );
     }
     
     return res.status(200).json({
@@ -56,7 +60,10 @@ Router.post("/", async (req, res) => {
     });
     
   } catch (error) {
-    console.error("Error in verification code process:", error);
+    logger.error("Error in POST /userAccount/forgotpassword/verificationcode", {
+      req,
+      error,
+    });
     return res.status(500).json({ 
       success: false, 
       message: "Internal Server Error" 

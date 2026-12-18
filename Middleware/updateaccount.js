@@ -1,4 +1,5 @@
 const Account = require("../Models/Account");
+const logger = require("../config/logger");
 
 const inrAccount = async (accountId, amount) => {
   try {
@@ -10,6 +11,7 @@ const inrAccount = async (accountId, amount) => {
     );
     return true;
   } catch (e) {
+    logger.error("Error in inrAccount", { accountId, amount, error: e });
     return false;
   }
 };
@@ -34,6 +36,7 @@ const dcrAccount = async (accountId, amount) => {
     );
     return true;
   } catch (e) {
+    logger.error("Error in dcrAccount", { accountId, amount, error: e });
     return false;
   }
 };
@@ -46,6 +49,7 @@ const clrAccount = async (accountId) => {
     );
     return true;
   } catch (e) {
+    logger.error("Error in clrAccount", { accountId, error: e });
     return false;
   }
 };

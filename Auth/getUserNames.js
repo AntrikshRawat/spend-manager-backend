@@ -5,6 +5,7 @@
 const express = require('express');
 const User = require('../Models/User');
 const Router = express.Router();
+const logger = require('../config/logger');
 
 Router.post('/', async (req, res) => {
   try {
@@ -17,7 +18,7 @@ Router.post('/', async (req, res) => {
     const userNames = userIds.map(id => userMap.get(String(id))).filter(Boolean);
     res.json(userNames);
   } catch (error) {
-    console.error('Error finding users:', error);
+    logger.error('Error in POST /auth/v1/usernames', { req, error });
     res.status(500).json({ message: 'Server error' });
   }
 });

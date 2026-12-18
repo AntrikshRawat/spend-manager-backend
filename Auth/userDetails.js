@@ -8,6 +8,7 @@
 const express = require('express');
 const User = require('../Models/User');
 const router = express.Router();
+const logger = require('../config/logger');
 router.get("/",async(req,res)=>{
  try{
   const userId = req.userId;
@@ -18,6 +19,7 @@ router.get("/",async(req,res)=>{
   }
   res.json({user});
  }catch(e){
+  logger.error("Error in GET /auth/v1/userInfo", { req, error: e });
   res.status(500).json({message:"Internal Application Error"});
  }
 })

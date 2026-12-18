@@ -1,6 +1,7 @@
 const express = require("express");
 const User = require("../Models/User");
 const bcrypt = require("bcryptjs");
+const logger = require("../config/logger");
 
 const Router = express.Router();
 
@@ -31,8 +32,8 @@ Router.post("/", async (req, res) => {
       { new: true }
     );
     return res.status(200).json({status:false,message:"Password Updated Successfully!"});
-  } catch (er) {
-    console.log("error while updating password:",err);
+  } catch (err) {
+    logger.error("Error in POST /userAccount/updatepassword", { req, error: err });
     return res
       .status(500)
       .json({ status: false, message: "Internal Server Error!" });

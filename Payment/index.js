@@ -8,6 +8,7 @@ const express = require("express");
 const verifyUser = require("../Middleware/verifyUser");
 const accountVerification = require("../Middleware/accountVerification");
 const Payment = require("../Models/Payment");
+const logger = require("../config/logger");
 
 const Router = express.Router();
 
@@ -31,6 +32,7 @@ Router.get("/",accountVerification,async(req,res)=>{
   const allPayments = await Payment.find(query);
   return res.json(allPayments);
  }catch(e) {
+  logger.error("Error in GET /payment", { req, error: e });
   res.status(500).json({message:"Internal Application Error"});
  }
 });

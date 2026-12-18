@@ -1,6 +1,7 @@
 const express = require("express");
 const Router = express.Router();
 const User = require("../Models/User");
+const logger = require("../config/logger");
 
 Router.post("/", async (req, res) => {
   try {
@@ -58,7 +59,7 @@ Router.post("/", async (req, res) => {
 
     res.status(200).json({ status: true, settlement: settlementArray });
   } catch (err) {
-     console.log(err)
+    logger.error("Error in POST /userAccount/settlement", { req, error: err });
     res.status(500).json({ status: false, message: "Internal Server Error!" });
     return;
   }

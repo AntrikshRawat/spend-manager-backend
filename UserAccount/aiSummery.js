@@ -5,6 +5,7 @@ const Payment = require("../Models/Payment");
 const User = require("../Models/User");
 const Groq = require("groq-sdk");
 const { promtForSharedAccounts, promtForPersonalAccounts } = require("../config/promt");
+const logger = require("../config/logger");
 
 // Ensure API Key is loaded
 if (!process.env.GROQ_API) {
@@ -51,7 +52,7 @@ ${JSON.stringify(paymentRecords, null, 2)}
       response.choices[0]?.message?.content || "Error: No analysis generated."
     );
   } catch (err) {
-    console.error("Groq API Error:", err);
+    logger.error("Groq API error in aiResponse", { accountType, error: err });
     throw err; // Propagate error to the route handler
   }
 }
@@ -93,7 +94,7 @@ router.post("/", async (req, res) => {
 
     res.json({ summary });
   } catch (error) {
-    console.error("Summarizer Error:", error.message);
+    logger.error("Error in POST /userAccount/accountsummery", { req, error });
     return res.status(500).json({ message: "Something went wrong." });
   }
 });

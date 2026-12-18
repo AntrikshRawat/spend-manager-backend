@@ -2,6 +2,7 @@ const webpush = require("web-push");
 const User = require("../Models/User");
 const Notification = require("../Models/Notification");
 const { getIO } = require("../socket");
+const logger = require("../config/logger");
 
 async function createNotification(
   from,
@@ -42,7 +43,12 @@ async function createNotification(
           }),
         );
       } catch (err) {
-        console.error("Push failed for", memberId, err.statusCode || err);
+        logger.error("Push notification failed in createNotification", {
+          memberId,
+          relatedAccount,
+          type,
+          error: err,
+        });
         if (err.statusCode === 410) {
           await User.findByIdAndUpdate(memberId, {
             $unset: { pushSubscription: "" },

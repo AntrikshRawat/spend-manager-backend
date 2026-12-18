@@ -3,6 +3,7 @@ const { dcrAccount } = require("../Middleware/updateaccount");
 const Payment = require("../Models/Payment");
 const Account = require("../Models/Account");
 const createNotification = require("../Middleware/createNotification");
+const logger = require("../config/logger");
 
 const Router = express.Router();
 
@@ -44,7 +45,7 @@ Router.delete("/", async (req, res) => {
 
     return res.status(200).json({ message: "Payment deleted successfully." });
   } catch (e) {
-    console.error("Error in /payment/delete:", e);
+    logger.error("Error in DELETE /payment/delete", { req, error: e });
     res.status(500).json({ message: "Internal Application Error" });
   }
 });

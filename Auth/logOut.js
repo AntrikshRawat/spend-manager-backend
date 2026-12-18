@@ -7,6 +7,7 @@
 const express = require("express");
 const Router = express.Router();
 const User = require("../Models/User");
+const logger = require("../config/logger");
 
 Router.post("/", async (req, res) => {
   const userId = req.userId;
@@ -17,6 +18,7 @@ Router.post("/", async (req, res) => {
       { new: true }
     );
   } catch (e) {
+    logger.error("Error in POST /auth/v1/logout", { req, error: e });
     res.status(500).json({ message: "Internal Application Error" });
     return;
   }

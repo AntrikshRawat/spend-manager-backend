@@ -1,4 +1,5 @@
 const User = require("../Models/User");
+const logger = require("../config/logger");
 
 
 const userNameCheck = async(req,res,next)=>{
@@ -10,6 +11,7 @@ const userNameCheck = async(req,res,next)=>{
  }
  next();
 }catch(e){
+ logger.error("Error in userNameCheck middleware", { req, error: e });
  res.status(500).json({message:"Internal Application Error"});
 }
 }
@@ -23,6 +25,7 @@ const emailCheck=async(req,res,next)=>{
  }
  next();
 }catch(e){
+ logger.error("Error in emailCheck middleware", { req, error: e });
  res.status(500).json({message:"Internal Application Error"});
 }
 }

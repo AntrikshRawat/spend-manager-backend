@@ -1,6 +1,7 @@
 const express = require("express");
 const Router = express.Router();
 const Account = require("../Models/Account");
+const logger = require("../config/logger");
 
 Router.get("/", async (req, res) => {
   try {
@@ -16,7 +17,7 @@ Router.get("/", async (req, res) => {
     });
 
   } catch (e) {
-    console.error("Error fetching accounts:", e);
+    logger.error("Error in GET /account/getaccounts", { req, error: e });
     res.status(500).json({ message: "Internal Application Error" });
   }
 });

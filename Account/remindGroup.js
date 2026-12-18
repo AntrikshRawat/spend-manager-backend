@@ -2,6 +2,7 @@ const express = require("express");
 const Account = require("../Models/Account");
 const createNotification = require("../Middleware/createNotification");
 const User = require("../Models/User");
+const logger = require("../config/logger");
 
 const Router = express.Router();
 
@@ -30,7 +31,7 @@ Router.get("/", async (req, res) => {
       .status(200)
       .json({ status: true, msg: "Reminder Sent To Group Members." });
   } catch (err) {
-    console.error("Error Sending Reminder:", err);
+    logger.error("Error in GET /account/reminder", { req, accountId, error: err });
     res
       .status(500)
       .json({ status: false, message: "Internal Application Error" });

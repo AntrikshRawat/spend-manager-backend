@@ -9,6 +9,7 @@ const User = require("../Models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const secret = process.env.JWT_SECRET;
+const logger = require("../config/logger");
 const Router = express.Router();
 
 Router.post("/", async (req, res) => {
@@ -44,6 +45,7 @@ Router.post("/", async (req, res) => {
 
     return res.json({ message: "Login Successful", authToken });
   } catch (e) {
+    logger.error("Error in POST /auth/v1/login", { req, error: e });
     res.status(500).json({ message: "Internal Application Error" });
   }
 });

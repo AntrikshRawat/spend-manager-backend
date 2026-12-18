@@ -13,6 +13,7 @@ const secret = process.env.JWT_SECRET;
 const jwt = require("jsonwebtoken");
 const { validationResult, body } = require('express-validator');
 const {userNameCheck,emailCheck} = require('../Middleware/uniqueCheck');
+const logger = require('../config/logger');
 
 router.post("/",[
  body('userName',"userName should be at least 8 character").isLength({min:8}),
@@ -43,6 +44,7 @@ router.post("/",[
     });
   return res.json({message:"Account Created Succesfully",authToken})
  }catch(e){
+  logger.error("Error in POST /auth/v1/register", { req, error: e });
   res.status(500).json({message:"Internal Application Error"});
  }
 })

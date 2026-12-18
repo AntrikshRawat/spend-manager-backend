@@ -1,4 +1,5 @@
 const Account = require("../Models/Account");
+const logger = require("../config/logger");
 
 const accountVerification = async (req, res, next) => {
     try {
@@ -26,7 +27,7 @@ const accountVerification = async (req, res, next) => {
         req.account = account;
         next();
     } catch (e) {
-        console.error("Account verification error:", e);
+        logger.error("Error in accountVerification middleware", { req, error: e });
         res.status(500).json({ message: "Internal Application Error." });
     }
 };

@@ -2,6 +2,7 @@ const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const User = require("../../Models/User");
+const logger = require("../../config/logger");
 
 const Router = express.Router();
 
@@ -23,6 +24,10 @@ Router.post("/", async (req, res) => {
     try {
       decoded = jwt.verify(tempToken, process.env.JWT_SECRET);
     } catch (error) {
+      logger.error("Temp token verification failed in POST /userAccount/forgotpassword/reset", {
+        req,
+        error,
+      });
       return res.status(401).json({
         success: false,
         message: "Invalid Request!"
@@ -68,7 +73,7 @@ Router.post("/", async (req, res) => {
     });
 
   } catch (error) {
-    console.error("Error in password reset:", error);
+    logger.error("Error in POST /userAccount/forgotpassword/reset", { req, error });
     return res.status(500).json({
       success: false,
       message: "Internal Server Error"

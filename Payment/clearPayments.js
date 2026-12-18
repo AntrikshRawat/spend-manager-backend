@@ -5,6 +5,7 @@ const Account = require("../Models/Account");
 const createNotification = require("../Middleware/createNotification");
 const { deletedData } = require("../Middleware/deletedData");
 const User = require("../Models/User");
+const logger = require("../config/logger");
 
 const Router = express.Router();
 
@@ -27,7 +28,11 @@ Router.put("/", async (req, res) => {
     try {
       await deletedData(accountId, "clear all transactions");
     } catch (mailErr) {
-      console.error("Failed to send deletedData email:", mailErr.message);
+      logger.error("Failed to send deletedData email in PUT /payment/clear", {
+        req,
+        accountId,
+        error: mailErr,
+      });
     }
 
     await clrAccount(accountId);
@@ -47,7 +52,7 @@ Router.put("/", async (req, res) => {
 
     return res.status(200).json({ message: "Account reset successfully." });
   } catch (e) {
-    console.error("Error in /payment/clear:", e);
+    logger.error("Error in PUT /payment/clear", { req, error: e });
     res.status(500).json({ message: "Internal Application Error" });
   }
 });

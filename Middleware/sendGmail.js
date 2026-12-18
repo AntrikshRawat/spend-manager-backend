@@ -1,4 +1,5 @@
 const { google } = require('googleapis');
+const logger = require('../config/logger');
 
 const CLIENT_ID = process.env.EMAIL_CLIENT_ID;
 const CLIENT_SECRET = process.env.CLIENT_SECRET;
@@ -56,7 +57,7 @@ async function sendMail(userEmail,userName,verficationCode) {
     });
 
   } catch (error) {
-    console.error('Error sending email:', error);
+    logger.error('Error sending email in sendMail', { error });
   }
 }
 

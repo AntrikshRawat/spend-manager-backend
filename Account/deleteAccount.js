@@ -10,6 +10,7 @@ const Payment = require("../Models/Payment");
 const createNotification = require("../Middleware/createNotification");
 const { deletedData } = require("../Middleware/deletedData");
 const User = require("../Models/User");
+const logger = require("../config/logger");
 const Router = express.Router();
 
 Router.delete("/", async (req, res) => {
@@ -22,7 +23,11 @@ Router.delete("/", async (req, res) => {
     try {
       await deletedData(accountId, "delete account");
     } catch (mailErr) {
-      console.error("Failed to send deletedData email:", mailErr.message);
+      logger.error("Failed to send deletedData email in DELETE /account/delete", {
+        req,
+        accountId,
+        error: mailErr,
+      });
     }
   const deleted = await Account.findByIdAndDelete(accountId);
   if(!deleted) {
@@ -44,6 +49,7 @@ Router.delete("/", async (req, res) => {
     )};
     return res.json({message:"Account Deleted Succesfully."});;
  }catch(e) {
+  logger.error("Error in DELETE /account/delete", { req, error: e });
   res.status(500).json({message:"Internal Application Error"});
  }
 })

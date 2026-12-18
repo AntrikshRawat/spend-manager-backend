@@ -11,6 +11,7 @@ const Account = require("../Models/Account");
 const { validationResult, body } = require('express-validator');
 const User = require("../Models/User");
 const createNotification = require("../Middleware/createNotification");
+const logger = require("../config/logger");
 
 const Router = express.Router();
 
@@ -45,6 +46,7 @@ Router.post("/",[
   )};
   return res.json({message:"Account Created Successfully"});
  }catch(e) {
+   logger.error("Error in POST /account/create", { req, error: e });
    res.status(500).json({message:"Internal Application Error"});
  }
 })

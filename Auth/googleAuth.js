@@ -5,6 +5,7 @@ const axios = require("axios");
 const bcrypt = require("bcryptjs");
 const crypto = require("crypto");
 const jwt = require("jsonwebtoken");
+const logger = require("../config/logger");
 
 const secret = process.env.JWT_SECRET;
 const googleClientId = process.env.AUTH_CLIENT_ID;
@@ -74,6 +75,7 @@ Router.post("/", async (req, res) => {
 
 		return res.json({ message: "Google Authentication Successful", authToken });
 	} catch (e) {
+		logger.error("Error in POST /auth/v1/google", { req, error: e });
 		return res.status(500).json({ message: "Internal Application Error" });
 	}
 

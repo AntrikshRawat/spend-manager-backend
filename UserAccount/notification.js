@@ -1,5 +1,6 @@
 const express = require("express");
 const User = require("../Models/User");
+const logger = require("../config/logger");
 
 const Router = express.Router();
 
@@ -19,7 +20,8 @@ Router.post("/", async (req, res) => {
     }
     res.json({ status: true, message: "Push Notification Enabled!" });
     return;
-  } catch (_) {
+  } catch (error) {
+    logger.error("Error in POST /userAccount/subscribe", { req, error });
     res.status(500).json({ status: false, message: "Internal Server Error!" });
     return;
   }
@@ -36,7 +38,8 @@ Router.delete("/", async (req, res) => {
       return;
     }
     res.json({ status: false, message: "Push Notification Disabled!" });
-  } catch (_) {
+  } catch (error) {
+    logger.error("Error in DELETE /userAccount/subscribe", { req, error });
     res.status(500).json({ status: false, message: "Internal Server Error!" });
     return;
   }
