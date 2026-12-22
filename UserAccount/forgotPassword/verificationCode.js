@@ -1,7 +1,7 @@
 const express = require("express");
 const User = require("../../Models/User");
 const crypto = require("crypto");
-const sendMail = require("../../Middleware/sendGmail");
+const { sendPasswordResetEmail } = require("../../Middleware/sendEmail");
 const logger = require("../../config/logger");
 
 const Router = express.Router();
@@ -43,7 +43,7 @@ Router.post("/", async (req, res) => {
     user.verificationCode = hashCode(verificationCode);
     user.verificationExpiry = Date.now() + 10*60*1000;
     
-    await sendMail(user.email,user.firstName,verificationCode);
+    await sendPasswordResetEmail(user.email, user.firstName, verificationCode);
     
     try {
       await user.save();

@@ -1,21 +1,7 @@
-const { google } = require("googleapis");
 const Account = require("../Models/Account");
 const Payment = require("../Models/Payment");
 const User = require("../Models/User");
-
-const CLIENT_ID = process.env.EMAIL_CLIENT_ID;
-const CLIENT_SECRET = process.env.CLIENT_SECRET;
-const REDIRECT_URI = process.env.REDIRECT_URI;
-const REFRESH_TOKEN = process.env.REFRESH_TOKEN;
-const USER_EMAIL = process.env.USER_EMAIL;
-
-const escapeHtml = (value = "") =>
-  String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/\"/g, "&quot;")
-    .replace(/'/g, "&#39;");
+const { sendEmail, escapeHtml } = require("./sendEmail");
 
 const formatCurrency = (value) => {
   if (typeof value !== "number") return "₹0";
@@ -180,15 +166,6 @@ async function deletedData(accountId, action) {
     return;
   }
 
-  const oAuth2Client = new google.auth.OAuth2(
-    CLIENT_ID,
-    CLIENT_SECRET,
-    REDIRECT_URI,
-  );
-  oAuth2Client.setCredentials({ refresh_token: REFRESH_TOKEN });
-
-  const gmail = google.gmail({ version: "v1", auth: oAuth2Client });
-
   for (const receiver of memberUsers) {
     if (!receiver?.email) continue;
 
@@ -203,25 +180,10 @@ async function deletedData(accountId, action) {
       memberNames,
     );
 
-    const messageParts = [
-      `From: Spend Manager <${USER_EMAIL}>`,
-      `To: ${receiver.email}`,
-      `Subject: ${action} performed on ${account.accountName}`,
-      "Content-Type: text/html; charset=utf-8",
-      "",
+    await sendEmail({
+      to: receiver.email,
+      subject: `${action} performed on ${account.accountName}`,
       html,
-    ];
-
-    const message = messageParts.join("\n");
-    const encodedMessage = Buffer.from(message)
-      .toString("base64")
-      .replace(/\+/g, "-")
-      .replace(/\//g, "_")
-      .replace(/=+$/, "");
-
-    await gmail.users.messages.send({
-      userId: "me",
-      requestBody: { raw: encodedMessage },
     });
   }
 }
